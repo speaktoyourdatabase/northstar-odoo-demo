@@ -30,7 +30,7 @@ services:
   # Runs once at each start: restores the database when it is not there yet, otherwise does nothing. Odoo's own technical lines go to a file in
   # this container (not to your window); a failure prints one plain line with the command that shows them.
   restore:
-    image: odoo:20.0-20261112
+    image: odoo:20.0-20261203
     depends_on:
       db:
         condition: service_healthy
@@ -103,7 +103,7 @@ services:
     restart: "no"
 
   odoo:
-    image: odoo:20.0-20261112
+    image: odoo:20.0-20261203
     depends_on:
       restore:
         condition: service_completed_successfully
@@ -138,7 +138,7 @@ services:
   # for it to end well): makes (or checks) the Odoo API key the relay uses. The key is written to a volume only the relay mounts; it never leaves this
   # computer. Switched on later on an install that started without Live, it finds the database already there and only makes the key.
   live-init:
-    image: odoo:20.0-20261112
+    image: odoo:20.0-20261203
     profiles: [live]
     user: root
     depends_on:

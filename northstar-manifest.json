@@ -2,19 +2,19 @@
   "name": "Northstar Office & Industrial Supply Inc. (fictional), Odoo 20 Community demo database",
   "publisher": "Speak To Your Database",
   "url": "https://speaktoyourdatabase.com/northstar",
-  "build_date": "2026-11-23",
-  "data_from": "2025-11-22",
-  "data_until": "2026-11-22",
+  "build_date": "2026-12-07",
+  "data_from": "2025-12-06",
+  "data_until": "2026-12-06",
   "refresh": "weekly",
   "package": {
     "file": "northstar-odoo20.zip",
     "url": "https://github.com/speaktoyourdatabase/northstar-odoo-demo/releases/latest/download/northstar-odoo20.zip",
     "holds": "docker-compose.yml, the database backup, README.md, README.fr.md, LICENSE, TERMS.md, northstar-manifest.json, init/ (the optional Northstar Live key step), .env.example, SHA256SUMS"
   },
-  "odoo_version": "20.0-20261112",
+  "odoo_version": "20.0-20261203",
   "odoo_edition": "Community",
   "docker_images": {
-    "odoo": "odoo:20.0-20261112",
+    "odoo": "odoo:20.0-20261203",
     "postgres": "postgres:16",
     "northstar_live_relay": "ghcr.io/speaktoyourdatabase/northstar-live:1.2.0@sha256:c4660c99d607c25084e863a7699be9a6849977fcdaa67237c611d191fafa3503"
   },
@@ -42,37 +42,37 @@
     {
       "app": "Sales",
       "label": "Quotations and sales orders",
-      "count": 2169
+      "count": 2159
     },
     {
       "app": "Sales",
       "label": "Confirmed sales orders",
-      "count": 1296
+      "count": 1298
     },
     {
       "app": "Sales",
       "label": "Sales order lines",
-      "count": 6323
+      "count": 6261
     },
     {
       "app": "CRM",
       "label": "Leads and opportunities (won, lost and open)",
-      "count": 616
+      "count": 605
     },
     {
       "app": "CRM",
       "label": "Won opportunities",
-      "count": 258
+      "count": 264
     },
     {
       "app": "CRM",
       "label": "Lost (archived with a reason)",
-      "count": 319
+      "count": 306
     },
     {
       "app": "Purchase",
       "label": "Purchase orders",
-      "count": 473
+      "count": 513
     },
     {
       "app": "Inventory",
@@ -82,37 +82,37 @@
     {
       "app": "Inventory",
       "label": "Transfers done (receipts, deliveries)",
-      "count": 2191
+      "count": 2228
     },
     {
       "app": "Inventory",
       "label": "Stock moves done",
-      "count": 10696
+      "count": 10616
     },
     {
       "app": "Invoicing",
       "label": "Customer invoices",
-      "count": 1821
+      "count": 1820
     },
     {
       "app": "Invoicing",
       "label": "Customer credit notes",
-      "count": 67
+      "count": 70
     },
     {
       "app": "Invoicing",
       "label": "Vendor bills",
-      "count": 638
+      "count": 674
     },
     {
       "app": "Invoicing",
       "label": "Payments",
-      "count": 2309
+      "count": 2345
     },
     {
       "app": "Invoicing",
       "label": "Journal entries posted (all kinds)",
-      "count": 5350
+      "count": 5420
     },
     {
       "app": "Point of Sale",
@@ -122,17 +122,17 @@
     {
       "app": "Point of Sale",
       "label": "Counter tickets (refunds included)",
-      "count": 3496
+      "count": 3501
     },
     {
       "app": "Manufacturing",
       "label": "Manufacturing orders",
-      "count": 171
+      "count": 172
     },
     {
       "app": "Manufacturing",
       "label": "Work orders",
-      "count": 435
+      "count": 438
     },
     {
       "app": "Manufacturing",
@@ -152,27 +152,27 @@
     {
       "app": "Time Off",
       "label": "Time off requests",
-      "count": 113
+      "count": 109
     },
     {
       "app": "Time Off",
       "label": "Allocations",
-      "count": 88
+      "count": 131
     },
     {
       "app": "Attendances",
       "label": "Attendance records",
-      "count": 1360
+      "count": 1359
     },
     {
       "app": "Project",
       "label": "Projects",
-      "count": 47
+      "count": 49
     },
     {
       "app": "Project",
       "label": "Tasks",
-      "count": 463
+      "count": 464
     },
     {
       "app": "Timesheets",
@@ -218,11 +218,11 @@
     }
   ],
   "backup": {
-    "file": "northstar-odoo20-2026-11-22.zip",
-    "bytes": 8695766,
-    "sha256": "0c3a52f3c242bb179c5412e18e91ec583b629301e42d4bcc59a0ed8ceee9d04e",
+    "file": "northstar-odoo20-2026-12-06.zip",
+    "bytes": 8720068,
+    "sha256": "4a5eba8dd85aa9f4e2e7d7722c75f9666022f7c1255fa0ddc93ee618a74547a9",
     "format": "Odoo backup zip (dump.sql, filestore, manifest.json)",
-    "dump_sql_bytes": 66326740
+    "dump_sql_bytes": 66610662
   },
   "create_date": "set to each record's business date for the models listed in create_date_models (the rest keep their load time)",
   "create_date_models": [
