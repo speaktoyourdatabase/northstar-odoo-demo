@@ -2,9 +2,9 @@
   "name": "Northstar Office & Industrial Supply Inc. (fictional), Odoo 20 Community demo database",
   "publisher": "Speak To Your Database",
   "url": "https://speaktoyourdatabase.com/northstar",
-  "build_date": "2026-12-07",
-  "data_from": "2025-12-06",
-  "data_until": "2026-12-06",
+  "build_date": "2026-12-14",
+  "data_from": "2025-12-13",
+  "data_until": "2026-12-13",
   "refresh": "weekly",
   "package": {
     "file": "northstar-odoo20.zip",
@@ -42,37 +42,37 @@
     {
       "app": "Sales",
       "label": "Quotations and sales orders",
-      "count": 2159
+      "count": 2152
     },
     {
       "app": "Sales",
       "label": "Confirmed sales orders",
-      "count": 1298
+      "count": 1299
     },
     {
       "app": "Sales",
       "label": "Sales order lines",
-      "count": 6261
+      "count": 6220
     },
     {
       "app": "CRM",
       "label": "Leads and opportunities (won, lost and open)",
-      "count": 605
+      "count": 609
     },
     {
       "app": "CRM",
       "label": "Won opportunities",
-      "count": 264
+      "count": 266
     },
     {
       "app": "CRM",
       "label": "Lost (archived with a reason)",
-      "count": 306
+      "count": 302
     },
     {
       "app": "Purchase",
       "label": "Purchase orders",
-      "count": 513
+      "count": 501
     },
     {
       "app": "Inventory",
@@ -82,37 +82,37 @@
     {
       "app": "Inventory",
       "label": "Transfers done (receipts, deliveries)",
-      "count": 2228
+      "count": 2214
     },
     {
       "app": "Inventory",
       "label": "Stock moves done",
-      "count": 10616
+      "count": 10664
     },
     {
       "app": "Invoicing",
       "label": "Customer invoices",
-      "count": 1820
+      "count": 1840
     },
     {
       "app": "Invoicing",
       "label": "Customer credit notes",
-      "count": 70
+      "count": 64
     },
     {
       "app": "Invoicing",
       "label": "Vendor bills",
-      "count": 674
+      "count": 656
     },
     {
       "app": "Invoicing",
       "label": "Payments",
-      "count": 2345
+      "count": 2335
     },
     {
       "app": "Invoicing",
       "label": "Journal entries posted (all kinds)",
-      "count": 5420
+      "count": 5412
     },
     {
       "app": "Point of Sale",
@@ -122,17 +122,17 @@
     {
       "app": "Point of Sale",
       "label": "Counter tickets (refunds included)",
-      "count": 3501
+      "count": 3499
     },
     {
       "app": "Manufacturing",
       "label": "Manufacturing orders",
-      "count": 172
+      "count": 180
     },
     {
       "app": "Manufacturing",
       "label": "Work orders",
-      "count": 438
+      "count": 451
     },
     {
       "app": "Manufacturing",
@@ -152,7 +152,7 @@
     {
       "app": "Time Off",
       "label": "Time off requests",
-      "count": 109
+      "count": 110
     },
     {
       "app": "Time Off",
@@ -162,22 +162,22 @@
     {
       "app": "Attendances",
       "label": "Attendance records",
-      "count": 1359
+      "count": 1372
     },
     {
       "app": "Project",
       "label": "Projects",
-      "count": 49
+      "count": 47
     },
     {
       "app": "Project",
       "label": "Tasks",
-      "count": 464
+      "count": 496
     },
     {
       "app": "Timesheets",
       "label": "Timesheet lines",
-      "count": 1399
+      "count": 1411
     },
     {
       "app": "Contacts",
@@ -218,11 +218,11 @@
     }
   ],
   "backup": {
-    "file": "northstar-odoo20-2026-12-06.zip",
-    "bytes": 8720068,
-    "sha256": "4a5eba8dd85aa9f4e2e7d7722c75f9666022f7c1255fa0ddc93ee618a74547a9",
+    "file": "northstar-odoo20-2026-12-13.zip",
+    "bytes": 8724131,
+    "sha256": "8cb1806573aa332098b7d0aa78204bd7f17fc5556fffec81aa01b6518b96b6cd",
     "format": "Odoo backup zip (dump.sql, filestore, manifest.json)",
-    "dump_sql_bytes": 66610662
+    "dump_sql_bytes": 66419280
   },
   "create_date": "set to each record's business date for the models listed in create_date_models (the rest keep their load time)",
   "create_date_models": [

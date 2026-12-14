@@ -24,7 +24,7 @@ Northstar Office & Industrial Supply Inc. is a fictional US company in Columbus,
 industrial supplies with about 25 employees. It comes as a ready-to-run Odoo 20 Community database with 12 months of history, every app
 connected to the others, and books that are right to the cent.
 
-**Data until 6 December 2026, refreshed every week.** (History from 6 December 2025. Odoo 20.0-20261203, Community edition.)
+**Data until 13 December 2026, refreshed every week.** (History from 13 December 2025. Odoo 20.0-20261203, Community edition.)
 
 The download is free, with no sign-in and no time limit. One zip holds a standard Odoo backup and a small Docker file that uses the
 official Odoo and PostgreSQL images. New days every night are optional, in the same download: see [New days every night](#new-days-every-night-optional).
@@ -71,34 +71,34 @@ Apps: Sales, CRM, Purchase, Inventory, Invoicing, Point of Sale, Manufacturing, 
 
 | App | Records | Count |
 |---|---|---|
-| Sales | Quotations and sales orders | 2,159 |
-|  | Confirmed sales orders | 1,298 |
-|  | Sales order lines | 6,261 |
-| CRM | Leads and opportunities (won, lost and open) | 605 |
-|  | Won opportunities | 264 |
-|  | Lost (archived with a reason) | 306 |
-| Purchase | Purchase orders | 513 |
+| Sales | Quotations and sales orders | 2,152 |
+|  | Confirmed sales orders | 1,299 |
+|  | Sales order lines | 6,220 |
+| CRM | Leads and opportunities (won, lost and open) | 609 |
+|  | Won opportunities | 266 |
+|  | Lost (archived with a reason) | 302 |
+| Purchase | Purchase orders | 501 |
 | Inventory | Products (sold, bought, made) | 159 |
-|  | Transfers done (receipts, deliveries) | 2,228 |
-|  | Stock moves done | 10,616 |
-| Invoicing | Customer invoices | 1,820 |
-|  | Customer credit notes | 70 |
-|  | Vendor bills | 674 |
-|  | Payments | 2,345 |
-|  | Journal entries posted (all kinds) | 5,420 |
+|  | Transfers done (receipts, deliveries) | 2,214 |
+|  | Stock moves done | 10,664 |
+| Invoicing | Customer invoices | 1,840 |
+|  | Customer credit notes | 64 |
+|  | Vendor bills | 656 |
+|  | Payments | 2,335 |
+|  | Journal entries posted (all kinds) | 5,412 |
 | Point of Sale | Counter sessions | 249 |
-|  | Counter tickets (refunds included) | 3,501 |
-| Manufacturing | Manufacturing orders | 172 |
-|  | Work orders | 438 |
+|  | Counter tickets (refunds included) | 3,499 |
+| Manufacturing | Manufacturing orders | 180 |
+|  | Work orders | 451 |
 |  | Bills of materials | 9 |
 | Employees | Employees (active) | 25 |
 |  | Departments | 8 |
-| Time Off | Time off requests | 109 |
+| Time Off | Time off requests | 110 |
 |  | Allocations | 131 |
-| Attendances | Attendance records | 1,359 |
-| Project | Projects | 49 |
-|  | Tasks | 464 |
-| Timesheets | Timesheet lines | 1,399 |
+| Attendances | Attendance records | 1,372 |
+| Project | Projects | 47 |
+|  | Tasks | 496 |
+| Timesheets | Timesheet lines | 1,411 |
 | Contacts | Customer companies | 150 |
 |  | Vendor companies | 37 |
 
@@ -143,8 +143,8 @@ Good to know:
 
 **New days every night (optional): `docker compose --profile live up -d`, then open <http://localhost:8070> and click Pair.**
 
-The data stops on 6 December 2026. Northstar Live keeps your copy alive: every night we add the day that just ended (quotes, orders,
-deliveries, invoices, payments, purchases, the trade counter, the workshop, projects, time off, leads), and the days since 6 December 2026
+The data stops on 13 December 2026. Northstar Live keeps your copy alive: every night we add the day that just ended (quotes, orders,
+deliveries, invoices, payments, purchases, the trade counter, the workshop, projects, time off, leads), and the days since 13 December 2026
 are caught up first. It is off until you switch it on, and it uses this same install: same data, nothing to download again but our
 small relay. It needs a free account at <https://speaktoyourdatabase.com/northstar?utm_source=github&utm_medium=readme>.
 
@@ -183,11 +183,11 @@ How it works, and what it can and cannot do:
 
 ## Restore it without Docker (Odoo database manager)
 
-The package holds the database as `northstar-odoo20-2026-12-06.zip`, a standard Odoo backup (`dump.sql`, `filestore`, `manifest.json`). It restores on any
+The package holds the database as `northstar-odoo20-2026-12-13.zip`, a standard Odoo backup (`dump.sql`, `filestore`, `manifest.json`). It restores on any
 self-hosted Odoo 20 Community:
 
 1. Open `/web/database/manager` on your Odoo 20 (for example <http://localhost:8069/web/database/manager>).
-2. Click **Restore Database**, enter your master password, choose `northstar-odoo20-2026-12-06.zip` (unzip the package first), name the database `northstar`.
+2. Click **Restore Database**, enter your master password, choose `northstar-odoo20-2026-12-13.zip` (unzip the package first), name the database `northstar`.
 3. Keep **This database is a copy** selected (it gives the restored database its own identity), then click **Continue**.
 4. Open the new database and log in with one of the logins below.
 
@@ -211,7 +211,7 @@ Northstar sends no email: the database has no mail server, and every address is 
 
 ## Fresh data
 
-**Data until 6 December 2026, refreshed every week.** We publish a new release every week; its 12 months of history end the day before it
+**Data until 13 December 2026, refreshed every week.** We publish a new release every week; its 12 months of history end the day before it
 was built. Your copy does not change by itself (unless you switch on the new days every night above): to move to a newer release, download the
 package again, run `docker compose down -v` in the old folder (`docker compose --profile live down -v` if Live is on), unzip the new package into a
 new empty folder and run `docker compose up` there.
