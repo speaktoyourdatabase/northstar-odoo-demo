@@ -22,7 +22,7 @@ Northstar Office & Industrial Supply Inc. est une entreprise américaine fictive
 bureau, d'entretien et d'industrie légère, avec environ 25 salariés. Elle se présente comme une base Odoo 20 Community prête à l'emploi, avec
 12 mois d'historique, toutes les applications reliées entre elles et une comptabilité juste au centime.
 
-**Données jusqu'au 13 décembre 2026, actualisées chaque semaine.** (Historique depuis le 13 décembre 2025. Odoo 20.0-20261203, édition Community.)
+**Données jusqu'au 20 décembre 2026, actualisées chaque semaine.** (Historique depuis le 20 décembre 2025. Odoo 20.0-20261215, édition Community.)
 
 Le téléchargement est gratuit, sans inscription et sans limite de durée. Un seul zip contient une sauvegarde Odoo standard et un petit fichier
 Docker qui utilise les images officielles d'Odoo et de PostgreSQL. De nouvelles journées chaque nuit sont en option, dans le même
@@ -61,15 +61,15 @@ Bon à savoir :
 - Le port 8069 est déjà pris ? Lancez `NORTHSTAR_PORT=8079 docker compose up` (PowerShell : `$env:NORTHSTAR_PORT=8079; docker compose up`).
 - Repartir des données d'origine : `docker compose down -v`, puis `docker compose up`. Cela efface tous vos changements.
 - Odoo n'écoute que sur votre ordinateur (127.0.0.1), pas sur votre réseau. Rien ne se connecte à notre service tant que vous n'activez pas
-  les nouvelles journées ci-dessous.
+  les nouvelles journées ou la connexion à Speak To Your Database, toutes deux ci-dessous.
 
 ## De nouvelles journées chaque nuit (optionnel)
 
 **De nouvelles journées chaque nuit (optionnel) : `docker compose --profile live up -d`, puis ouvrez <http://localhost:8070> et cliquez sur Associer.**
 
-Les données s'arrêtent au 13 décembre 2026. Northstar Live garde votre copie vivante : chaque nuit, nous ajoutons la journée qui vient de
+Les données s'arrêtent au 20 décembre 2026. Northstar Live garde votre copie vivante : chaque nuit, nous ajoutons la journée qui vient de
 se terminer (devis, commandes, livraisons, factures, paiements, achats, le comptoir, l'atelier, les projets, les congés, les pistes), et
-les journées depuis le 13 décembre 2026 sont rattrapées d'abord. C'est désactivé tant que vous ne l'activez pas, et cela utilise la même
+les journées depuis le 20 décembre 2026 sont rattrapées d'abord. C'est désactivé tant que vous ne l'activez pas, et cela utilise la même
 installation : les mêmes données, rien à retélécharger sauf notre petit relais. Il faut un compte gratuit sur <https://speaktoyourdatabase.com/northstar?utm_source=github&utm_medium=readme>.
 
 1. Dans le dossier de Northstar, lancez :
@@ -105,6 +105,43 @@ Comment cela marche, ce que cela peut faire et ce que cela ne peut pas faire :
   `docker compose exec northstar-live northstar-live unpair`. Votre Odoo et vos changements restent. Pour l'associer à un autre compte,
   déconnectez-le d'abord.
 - Mémoire : environ 450 Mo après une nuit (le relais environ 26 Mo, plafonné à 128 Mo). Dans Docker Desktop, laissez au moins 4 Go à Docker.
+
+## Connecter votre Northstar à Speak To Your Database (optionnel)
+
+**Inclut le module en lecture seule de Speak To Your Database, endormi tant que vous ne l'associez pas. Désactivez-le ici, ou désinstallez-le dans Applications.**
+
+Le paquet contient le Bridge de Speak To Your Database, un module Odoo en lecture seule (`extra-addons/styd_odoo_bridge`). Il est installé
+dans Northstar au premier démarrage, environ une minute après qu'Odoo est prêt (`docker compose logs styd-init` indique quand c'est fait),
+et il reste endormi : il ne se connecte à rien tant que vous ne l'associez pas. Une fois associé, vous posez vos questions à ce Northstar en
+langage courant sur <https://speaktoyourdatabase.com/northstar?utm_source=github&utm_medium=readme>, et les réponses viennent de votre propre copie. Il faut un compte gratuit sur ce site.
+
+Pour le désactiver, démarrez Northstar avec `STYD_BRIDGE=off` (par exemple `STYD_BRIDGE=off docker compose up`, ou la ligne `STYD_BRIDGE=off`
+dans un fichier `.env` à côté de `docker-compose.yml`) : le module n'est alors pas installé. S'il est déjà installé, désinstallez
+**Speak To Your Database** dans Applications.
+
+Pour l'associer :
+
+1. Attendez que le Bridge soit installé (voir ci-dessus).
+2. Dans Odoo (<http://localhost:8069>, connecté en `admin`), ouvrez **Speak To Your Database** > **Connect without opening a port**.
+   Cliquez sur **Turn on the Bridge**, puis sur **Show pairing code**. Le code est valable 15 minutes.
+3. Sur notre site, connecté, ouvrez **Settings** > **Connections** > **Connect without opening a port** et saisissez le code.
+4. De retour dans Odoo, la même page affiche la demande : cliquez sur **Approve**. Si vous utilisez le même e-mail dans Odoo et sur notre
+   site, elle est approuvée d'elle-même.
+
+Comment cela marche, ce que cela peut faire et ce que cela ne peut pas faire :
+
+- Avec `STYD_BRIDGE=off`, le module n'est pas installé et Odoo ne le liste même pas : rien ne se connecte à notre service.
+- Installé, le Bridge est endormi : il est désactivé et ne se connecte à rien tant qu'un administrateur Odoo ne l'active pas et ne l'associe pas.
+  L'association part toujours de votre Odoo ; rien ne s'associe tout seul.
+- Une fois associé, Odoo ouvre une seule connexion chiffrée **sortante** vers notre service. Rien n'écoute sur votre réseau : cela marche
+  sur `localhost`, sans port à ouvrir.
+- Il est en lecture seule : il lit dans une transaction de base de données en lecture seule, avec les droits Odoo de la personne qui
+  demande, et il ne peut ni créer, ni modifier, ni supprimer vos enregistrements. Chaque lecture est listée dans Odoo sous
+  **Speak To Your Database** > **Access Logs**.
+- Il reste installé si vous relancez ensuite Northstar avec `STYD_BRIDGE=off`. Pour le déconnecter : **Disconnect** sur la même page d'Odoo ;
+  pour le retirer : désinstallez **Speak To Your Database** dans Applications.
+- Pour repartir des données d'origine : `docker compose down -v` (avec aussi `--profile live` si Live est activé). Le Bridge est réinstallé
+  au démarrage suivant, endormi et non associé.
 
 ## Licence
 

@@ -8,6 +8,10 @@
 # New days every night (optional, Northstar Live): docker compose --profile live up -d, then open http://localhost:8070 and click Pair.
 # Without --profile live, nothing here connects to our service: the two services marked "profiles: [live]" do not start, and their image is not
 # downloaded. Switched on later, Live uses this same install (same data, nothing to download again but the relay's small image).
+#
+# Ask Northstar from Speak To Your Database: the read-only Bridge module of extra-addons/ is installed into Northstar at the first start, asleep until you
+# pair it in Odoo (Speak To Your Database > Connect without opening a port); until then it connects to nothing. Switch it off before the first start:
+# STYD_BRIDGE=off docker compose up (or STYD_BRIDGE=off in a .env file). Or uninstall it from Odoo's Apps. Works with or without --profile live.
 name: northstar-demo
 
 services:
@@ -30,7 +34,7 @@ services:
   # Runs once at each start: restores the database when it is not there yet, otherwise does nothing. Odoo's own technical lines go to a file in
   # this container (not to your window); a failure prints one plain line with the command that shows them.
   restore:
-    image: odoo:20.0-20261203
+    image: odoo:20.0-20261215
     depends_on:
       db:
         condition: service_healthy
@@ -82,8 +86,21 @@ services:
           fail "the database file $$name is damaged." "Download the package again, unzip it into an empty folder and run docker compose up."
         fi
         echo "Restoring Northstar, about 1 to 2 minutes the first time."
+        # Each install gets its own database identity, as Odoo's "This database is a copy" gives one: a new database.uuid, database.secret and
+        # creation date, written before the rename that marks a finished restore, so no two Northstar installs ever share one.
+        identity="WITH u AS (UPDATE ir_config_parameter SET value = CASE key WHEN 'database.uuid' THEN gen_random_uuid()::text
+          WHEN 'database.secret' THEN gen_random_uuid()::text ELSE to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS') END
+          WHERE key IN ('database.uuid', 'database.secret', 'database.create_date') RETURNING 1) SELECT count(*) FROM u"
+        # Lead enrichment off: Odoo sends the email domain of each new lead to its own paid service unless told not to. Set to manual with the two
+        # things Odoo's Settings (CRM, enrich leads on demand only) writes: the setting and its scheduled job. Nothing else of Odoo's is changed.
+        lead_enrichment_off="INSERT INTO ir_config_parameter (key, value, create_date, write_date) VALUES ('crm.iap.lead.enrich.setting', 'manual',
+          now() AT TIME ZONE 'UTC', now() AT TIME ZONE 'UTC') ON CONFLICT (key) DO UPDATE SET value = 'manual';
+          UPDATE ir_cron SET active = FALSE WHERE id IN (SELECT res_id FROM ir_model_data WHERE model = 'ir.cron' AND module = 'crm_iap_enrich'
+          AND name = 'ir_cron_lead_enrichment')"
         (
           odoo db --db_host db --db_user odoo load --force northstar_restoring "$$zip" &&
+          [ "$$(psql -v ON_ERROR_STOP=1 -d northstar_restoring -tAc "$$identity")" = 3 ] &&
+          psql -v ON_ERROR_STOP=1 -d northstar_restoring -qc "$$lead_enrichment_off" &&
           odoo db --db_host db --db_user odoo rename --force northstar_restoring northstar
         ) >>"$$log" 2>&1 &
         pid=$$!
@@ -103,7 +120,7 @@ services:
     restart: "no"
 
   odoo:
-    image: odoo:20.0-20261203
+    image: odoo:20.0-20261215
     depends_on:
       restore:
         condition: service_completed_successfully
@@ -138,7 +155,7 @@ services:
   # for it to end well): makes (or checks) the Odoo API key the relay uses. The key is written to a volume only the relay mounts; it never leaves this
   # computer. Switched on later on an install that started without Live, it finds the database already there and only makes the key.
   live-init:
-    image: odoo:20.0-20261203
+    image: odoo:20.0-20261215
     profiles: [live]
     user: root
     depends_on:
@@ -196,6 +213,35 @@ services:
     mem_limit: 128m
     pids_limit: 64
     restart: unless-stopped
+
+  # Speak To Your Database's Bridge. Runs once at each start (STYD_BRIDGE=off skips it), never before the restore above has
+  # finished well, and after live-init when Live is on too: copies the Bridge module of extra-addons/ into Odoo's add-ons folder and installs it in the
+  # Northstar database (a second run finds it installed and does nothing). It contacts nothing, and the Bridge stays off and unpaired: it connects out
+  # only once an Odoo admin pairs it (a code shown in Odoo, typed on our site, then Approve in Odoo). The odoo service above is not changed.
+  styd-init:
+    image: odoo:20.0-20261215
+    user: root
+    depends_on:
+      db:
+        condition: service_healthy
+      restore:
+        condition: service_completed_successfully
+      live-init:
+        condition: service_completed_successfully
+        required: false
+    environment:
+      PGHOST: db
+      PGUSER: odoo
+      PGPASSWORD: ${NORTHSTAR_DB_PASSWORD:-odoo}
+      NORTHSTAR_DB: northstar
+      NORTHSTAR_PORT: ${NORTHSTAR_PORT:-8069}
+      STYD_BRIDGE: ${STYD_BRIDGE:-on}
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./extra-addons:/extra-addons:ro
+      - ./init:/init:ro
+    entrypoint: ["/bin/bash", "/init/styd-init.sh"]
+    restart: "no"
 
 volumes:
   db-data:

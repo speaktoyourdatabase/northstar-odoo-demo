@@ -24,7 +24,7 @@ Northstar Office & Industrial Supply Inc. is a fictional US company in Columbus,
 industrial supplies with about 25 employees. It comes as a ready-to-run Odoo 20 Community database with 12 months of history, every app
 connected to the others, and books that are right to the cent.
 
-**Data until 13 December 2026, refreshed every week.** (History from 13 December 2025. Odoo 20.0-20261203, Community edition.)
+**Data until 20 December 2026, refreshed every week.** (History from 20 December 2025. Odoo 20.0-20261215, Community edition.)
 
 The download is free, with no sign-in and no time limit. One zip holds a standard Odoo backup and a small Docker file that uses the
 official Odoo and PostgreSQL images. New days every night are optional, in the same download: see [New days every night](#new-days-every-night-optional).
@@ -71,34 +71,34 @@ Apps: Sales, CRM, Purchase, Inventory, Invoicing, Point of Sale, Manufacturing, 
 
 | App | Records | Count |
 |---|---|---|
-| Sales | Quotations and sales orders | 2,152 |
-|  | Confirmed sales orders | 1,299 |
-|  | Sales order lines | 6,220 |
-| CRM | Leads and opportunities (won, lost and open) | 609 |
-|  | Won opportunities | 266 |
-|  | Lost (archived with a reason) | 302 |
-| Purchase | Purchase orders | 501 |
+| Sales | Quotations and sales orders | 2,144 |
+|  | Confirmed sales orders | 1,282 |
+|  | Sales order lines | 6,250 |
+| CRM | Leads and opportunities (won, lost and open) | 616 |
+|  | Won opportunities | 265 |
+|  | Lost (archived with a reason) | 315 |
+| Purchase | Purchase orders | 492 |
 | Inventory | Products (sold, bought, made) | 159 |
-|  | Transfers done (receipts, deliveries) | 2,214 |
-|  | Stock moves done | 10,664 |
-| Invoicing | Customer invoices | 1,840 |
-|  | Customer credit notes | 64 |
-|  | Vendor bills | 656 |
-|  | Payments | 2,335 |
-|  | Journal entries posted (all kinds) | 5,412 |
+|  | Transfers done (receipts, deliveries) | 2,211 |
+|  | Stock moves done | 10,602 |
+| Invoicing | Customer invoices | 1,818 |
+|  | Customer credit notes | 65 |
+|  | Vendor bills | 658 |
+|  | Payments | 2,315 |
+|  | Journal entries posted (all kinds) | 5,367 |
 | Point of Sale | Counter sessions | 249 |
-|  | Counter tickets (refunds included) | 3,499 |
-| Manufacturing | Manufacturing orders | 180 |
-|  | Work orders | 451 |
+|  | Counter tickets (refunds included) | 3,505 |
+| Manufacturing | Manufacturing orders | 168 |
+|  | Work orders | 423 |
 |  | Bills of materials | 9 |
 | Employees | Employees (active) | 25 |
 |  | Departments | 8 |
-| Time Off | Time off requests | 110 |
+| Time Off | Time off requests | 108 |
 |  | Allocations | 131 |
-| Attendances | Attendance records | 1,372 |
-| Project | Projects | 47 |
-|  | Tasks | 496 |
-| Timesheets | Timesheet lines | 1,411 |
+| Attendances | Attendance records | 1,364 |
+| Project | Projects | 49 |
+|  | Tasks | 466 |
+| Timesheets | Timesheet lines | 1,408 |
 | Contacts | Customer companies | 150 |
 |  | Vendor companies | 37 |
 
@@ -110,7 +110,8 @@ The full list, with the build date and the checksum of the file, is in `northsta
    current Docker Desktop has it. On Windows, Docker Desktop needs WSL 2: if it asks to install or update WSL, accept and restart the
    computer. Start Docker Desktop and wait until it shows that the engine is running, then go on.
 2. [Download Northstar](https://github.com/speaktoyourdatabase/northstar-odoo-demo/releases/latest/download/northstar-odoo20.zip) (`northstar-odoo20.zip`, about 8.7 MB) and unzip it into an empty folder. It holds the Docker
-   file, the database, this README, the checksums and the files of the optional new days every night, and nothing else is needed.
+   file, the database, this README, the checksums and the files of the two optional extras below (new days every night, Speak To Your
+   Database), and nothing else is needed.
 3. Open a terminal in the folder that contains `docker-compose.yml`:
    - **Windows:** in File Explorer, open the unzipped folder. "Extract All" makes a folder inside the folder you chose: open the one that
      holds `docker-compose.yml`. Right-click an empty space and choose **Open in Terminal** (Windows 11), or click the address bar, type
@@ -137,14 +138,15 @@ Good to know:
 - If the restore fails, Northstar prints one line that says what failed, what to do and the command that shows the details.
 - Port 8069 already in use? Run `NORTHSTAR_PORT=8079 docker compose up` (PowerShell: `$env:NORTHSTAR_PORT=8079; docker compose up`).
 - Start over with the original data: `docker compose down -v`, then `docker compose up`. This deletes every change you made.
-- Odoo listens on your own computer only (127.0.0.1), not on your network. Nothing connects to our service unless you switch on the new days below.
+- Odoo listens on your own computer only (127.0.0.1), not on your network. Nothing connects to our service unless you switch on the new days
+  or connect Speak To Your Database, both below.
 
 ## New days every night (optional)
 
 **New days every night (optional): `docker compose --profile live up -d`, then open <http://localhost:8070> and click Pair.**
 
-The data stops on 13 December 2026. Northstar Live keeps your copy alive: every night we add the day that just ended (quotes, orders,
-deliveries, invoices, payments, purchases, the trade counter, the workshop, projects, time off, leads), and the days since 13 December 2026
+The data stops on 20 December 2026. Northstar Live keeps your copy alive: every night we add the day that just ended (quotes, orders,
+deliveries, invoices, payments, purchases, the trade counter, the workshop, projects, time off, leads), and the days since 20 December 2026
 are caught up first. It is off until you switch it on, and it uses this same install: same data, nothing to download again but our
 small relay. It needs a free account at <https://speaktoyourdatabase.com/northstar?utm_source=github&utm_medium=readme>.
 
@@ -181,13 +183,48 @@ How it works, and what it can and cannot do:
 - The relay's page shows when it last heard from our service and when it last changed your Odoo; `docker compose logs northstar-live` shows
   what it did, never your key, the pairing code or your data.
 
+## Connect your Northstar to Speak To Your Database (optional)
+
+**Includes Speak To Your Database's read-only module, asleep until you pair it. Switch it off here, or uninstall it from Apps.**
+
+The package holds the Speak To Your Database Bridge, a read-only Odoo module (`extra-addons/styd_odoo_bridge`). It is installed into
+Northstar at the first start, about a minute after Odoo is ready (`docker compose logs styd-init` says when it is done), and it stays asleep:
+it connects to nothing until you pair it. Once paired, you ask this Northstar questions in plain words on <https://speaktoyourdatabase.com/northstar?utm_source=github&utm_medium=readme>, and the answers
+come from your own copy. It needs a free account there.
+
+To switch it off, start Northstar with `STYD_BRIDGE=off` (for example `STYD_BRIDGE=off docker compose up`, or the line `STYD_BRIDGE=off` in a
+file named `.env` next to `docker-compose.yml`): the module is then not installed. If it is installed already, uninstall **Speak To Your
+Database** in Apps.
+
+To pair it:
+
+1. Wait for the Bridge to be installed (see above).
+2. In Odoo (<http://localhost:8069>, logged in as `admin`), open **Speak To Your Database** > **Connect without opening a port**. Click
+   **Turn on the Bridge**, then **Show pairing code**. The code is valid for 15 minutes.
+3. On our site, signed in, open **Settings** > **Connections** > **Connect without opening a port** and type the code.
+4. Back in Odoo, the same page shows the request: click **Approve**. If you use the same email in Odoo and on our site, it is approved by itself.
+
+How it works, and what it can and cannot do:
+
+- With `STYD_BRIDGE=off`, the module is not installed and Odoo does not even list it: nothing connects to our service.
+- Installed, the Bridge is asleep: it is off and connects to nothing until an Odoo admin turns it on and pairs it. Pairing always starts from your Odoo;
+  nothing pairs by itself.
+- Once paired, Odoo opens one **outgoing** encrypted connection to our service. Nothing listens on your network: it works on `localhost`,
+  with no port to open.
+- It is read-only: it reads in a read-only database transaction, with the Odoo rights of the person who asks, and it cannot create,
+  change or delete your records. Every read is listed in Odoo under **Speak To Your Database** > **Access Logs**.
+- It stays installed when you later start Northstar with `STYD_BRIDGE=off`. Disconnect it with **Disconnect** on the same Odoo page;
+  remove it by uninstalling **Speak To Your Database** in Apps.
+- To start over with the original data: `docker compose down -v` (with `--profile live` too if Live is on). The Bridge is installed
+  again at the next start, asleep and unpaired.
+
 ## Restore it without Docker (Odoo database manager)
 
-The package holds the database as `northstar-odoo20-2026-12-13.zip`, a standard Odoo backup (`dump.sql`, `filestore`, `manifest.json`). It restores on any
+The package holds the database as `northstar-odoo20-2026-12-20.zip`, a standard Odoo backup (`dump.sql`, `filestore`, `manifest.json`). It restores on any
 self-hosted Odoo 20 Community:
 
 1. Open `/web/database/manager` on your Odoo 20 (for example <http://localhost:8069/web/database/manager>).
-2. Click **Restore Database**, enter your master password, choose `northstar-odoo20-2026-12-13.zip` (unzip the package first), name the database `northstar`.
+2. Click **Restore Database**, enter your master password, choose `northstar-odoo20-2026-12-20.zip` (unzip the package first), name the database `northstar`.
 3. Keep **This database is a copy** selected (it gives the restored database its own identity), then click **Continue**.
 4. Open the new database and log in with one of the logins below.
 
@@ -211,7 +248,7 @@ Northstar sends no email: the database has no mail server, and every address is 
 
 ## Fresh data
 
-**Data until 13 December 2026, refreshed every week.** We publish a new release every week; its 12 months of history end the day before it
+**Data until 20 December 2026, refreshed every week.** We publish a new release every week; its 12 months of history end the day before it
 was built. Your copy does not change by itself (unless you switch on the new days every night above): to move to a newer release, download the
 package again, run `docker compose down -v` in the old folder (`docker compose --profile live down -v` if Live is on), unzip the new package into a
 new empty folder and run `docker compose up` there.
@@ -240,11 +277,12 @@ this release.
 
 **How often is it refreshed?** It is refreshed every week. The data-until date is at the top of this page and in every release.
 
-**Which Odoo version do I need?** Odoo 20 Community, build 20.0-20261203 or later. The Docker file pins the images this release was
-tested with (`odoo:20.0-20261203`, `postgres:16`), and the optional relay by its digest.
+**Which Odoo version do I need?** Odoo 20 Community, build 20.0-20261215 or later. The Docker file pins the images this release was
+tested with (`odoo:20.0-20261215`, `postgres:16`), and the optional relay by its digest.
 
-**Does the download connect to your service?** No. Only if you switch on the new days every night with `docker compose --profile live up -d`:
-then the relay connects out to our service, and nothing else does.
+**Does the download connect to your service?** No. Only if you switch on the new days every night with `docker compose --profile live up -d`
+(then the relay connects out to our service), or pair the Bridge, which is installed but asleep, in Odoo (then
+Odoo connects out to our service, read-only). Nothing else does.
 
 **Can I trust the download?** The package holds `SHA256SUMS` with the SHA-256 of every file in it, the release page shows the SHA-256 of
 the package, and `northstar-manifest.json` has the one of the database file. Docker's restore step checks the database file against
