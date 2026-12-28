@@ -34,7 +34,7 @@ services:
   # Runs once at each start: restores the database when it is not there yet, otherwise does nothing. Odoo's own technical lines go to a file in
   # this container (not to your window); a failure prints one plain line with the command that shows them.
   restore:
-    image: odoo:20.0-20261215
+    image: odoo:20.0-20261223
     depends_on:
       db:
         condition: service_healthy
@@ -120,7 +120,7 @@ services:
     restart: "no"
 
   odoo:
-    image: odoo:20.0-20261215
+    image: odoo:20.0-20261223
     depends_on:
       restore:
         condition: service_completed_successfully
@@ -155,7 +155,7 @@ services:
   # for it to end well): makes (or checks) the Odoo API key the relay uses. The key is written to a volume only the relay mounts; it never leaves this
   # computer. Switched on later on an install that started without Live, it finds the database already there and only makes the key.
   live-init:
-    image: odoo:20.0-20261215
+    image: odoo:20.0-20261223
     profiles: [live]
     user: root
     depends_on:
@@ -219,7 +219,7 @@ services:
   # Northstar database (a second run finds it installed and does nothing). It contacts nothing, and the Bridge stays off and unpaired: it connects out
   # only once an Odoo admin pairs it (a code shown in Odoo, typed on our site, then Approve in Odoo). The odoo service above is not changed.
   styd-init:
-    image: odoo:20.0-20261215
+    image: odoo:20.0-20261223
     user: root
     depends_on:
       db:
